@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServicePro AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- React Big Calendar CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/react-big-calendar@1.8.5/lib/css/react-big-calendar.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ea580c; /* orange-600 */
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f4f4f5; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Animações Suaves */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scrollbar Premium */
+        ::-webkit-scrollbar {
+          width: 6px;
+          height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+          background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #d4d4d8; 
+          border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #a1a1aa; 
+        }
+
+        /* --- MODERNIZAÇÃO DO CALENDÁRIO (React Big Calendar Overrides) --- */
+        .rbc-calendar {
+            font-family: 'Inter', sans-serif;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        /* Header dos dias da semana */
+        .rbc-header {
+            padding: 12px 0;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: #52525b; /* zinc-600 */
+            background: #f4f4f5; /* zinc-100 */
+            border-bottom: 1px solid #e4e4e7 !important;
+        }
+
+        /* Toolbar (Botões de navegação) */
+        .rbc-toolbar {
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        .rbc-toolbar button {
+            border: 1px solid #e4e4e7;
+            color: #3f3f46;
+            font-weight: 600;
+            border-radius: 8px !important;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            margin-left: 4px;
+        }
+        .rbc-toolbar button:hover {
+            background-color: #fff7ed;
+            color: #ea580c;
+            border-color: #ea580c;
+        }
+        .rbc-toolbar button.rbc-active {
+            background-color: #ea580c !important;
+            color: white !important;
+            border-color: #ea580c !important;
+            box-shadow: 0 4px 6px -1px rgba(234, 88, 12, 0.3);
+        }
+        .rbc-toolbar-label {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #18181b;
+        }
+
+        /* Células e Eventos */
+        .rbc-day-bg + .rbc-day-bg {
+            border-left: 1px solid #f4f4f5;
+        }
+        .rbc-month-view {
+            border: 1px solid #e4e4e7;
+            border-radius: 12px;
+        }
+        .rbc-today {
+            background-color: #fff7ed; /* orange-50 */
+        }
+        .rbc-off-range-bg {
+            background-color: #fafafa;
+        }
+        .rbc-event {
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.1s;
+        }
+        .rbc-event:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.1",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.1&subpath=./client",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "moment": "https://esm.sh/moment@2.30.1",
+    "react-big-calendar": "https://esm.sh/react-big-calendar@1.8.5?external=react,react-dom,moment",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
